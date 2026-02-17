@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواقيت الصلاة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f0518">
+
+    <link rel="icon" type="image/webp" href="icon.webp">
+    <link rel="apple-touch-icon" href="icon.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div id="location-container" onclick="toggleCitySelector()">
+                <span id="location-icon">📍</span>
+                <span id="location-name">جاري التحديث...</span>
+                <span style="font-size: 0.7em; opacity: 0.7;">(تغيير)</span>
+            </div>
+            
+            <select id="city-selector" onchange="manualSelectCity(this.value)">
+                <option value="" disabled selected>اختر محافظتك...</option>
+                <option value="Cairo">القاهرة</option>
+                <option value="Alexandria">الإسكندرية</option>
+                <option value="Giza">الجيزة</option>
+                <option value="Mansoura">المنصورة</option>
+                <option value="Tanta">طنطا</option>
+                <option value="Zagazig">الزقازيق</option>
+                <option value="Assiut">أسيوط</option>
+                <option value="Sohag">سوهاج</option>
+                <option value="Aswan">أسوان</option>
+                <option value="Luxor">الأقصر</option>
+                <option value="Port Said">بورسعيد</option>
+                <option value="Suez">السويس</option>
+                <option value="Ismailia">الإسماعيلية</option>
+                <option value="Fayoum">الفيوم</option>
+                <option value="Minya">المنيا</option>
+                <option value="Beni Suef">بني سويف</option>
+                <option value="Qena">قنا</option>
+                <option value="Damietta">دمياط</option>
+                <option value="Hurghada">الغردقة</option>
+                <option value="Sharm El Sheikh">شرم الشيخ</option>
+            </select>
+
+            <div id="date-display">-- -- ----</div>
+        </header>
+
+        <div class="next-prayer-card">
+            <p>الصلاة التالية: <span id="next-prayer-name">--</span></p>
+            <h1 id="countdown">--:--:--</h1>
+        </div>
+
+        <div class="prayers-list" id="prayers-container">
+            <div class="prayer-item"><span>الفجر</span><span id="fajr">--:--</span></div>
+            <div class="prayer-item"><span>الشروق</span><span id="sunrise">--:--</span></div>
+            <div class="prayer-item"><span>الظهر</span><span id="dhuhr">--:--</span></div>
+            <div class="prayer-item"><span>العصر</span><span id="asr">--:--</span></div>
+            <div class="prayer-item"><span>المغرب</span><span id="maghrib">--:--</span></div>
+            <div class="prayer-item"><span>العشاء</span><span id="isha">--:--</span></div>
+        </div>
+        
+        <div class="source">المصدر: الهيئة المصرية العامة للمساحة</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

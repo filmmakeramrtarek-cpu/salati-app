@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&display=swap');
+
+/* إلغاء الوميض الأزرق الافتراضي عند اللمس في الموبايل */
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #0f0518;       /* خلفية بنفسجية داكنة جداً */
+    --card-bg: #1e1b2e;       /* لون البطاقات (بنفسجي غامق مطفي) */
+    --primary: #a855f7;       /* بنفسجي مشرق */
+    --primary-dark: #7e22ce;  /* بنفسجي عميق */
+    --text-main: #F3E8FF;     /* أبيض مائل للوردي الخفيف */
+    --text-muted: #c4b5fd;    /* ليلكي فاتح */
+    --highlight: #e9d5ff;     /* لافندر للتمييز */
+}
+
+/* 1. تعديل الجسم ليعمل كمركز للوسط */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    
+    /* خصائص السنترة */
+    display: flex;
+    justify-content: center; /* سنترة أفقية (يمين/يسار) */
+    align-items: center;     /* سنترة عمودية (فوق/تحت) */
+    
+    min-height: 100vh;       /* ارتفاع الشاشة بالكامل */
+    padding: 20px 0;         /* مسافة بسيطة للأمان في الشاشات الصغيرة جداً */
+}
+
+/* 2. تعديل الحاوية لإزالة المسافات الزائدة */
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 0 10px;     /* إزالة الـ padding السفلي الكبير لضمان التوسط الدقيق */
+    
+    /* لضمان أن المحتوى لا يلتصق بالحواف في الموبايلات الصغيرة */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* === الرأس (Header) === */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* زر الموقع */
+#location-container {
+    background: rgba(30, 27, 46, 0.8);
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    color: var(--primary);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+#location-container:hover {
+    background: rgba(168, 85, 247, 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+#date-display {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+/* === البطاقة الرئيسية (العداد) === */
+.next-prayer-card {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: 24px;
+    padding: 30px 20px;
+    text-align: center;
+    /* الظل المتوهج البنفسجي */
+    box-shadow: 0 10px 30px -5px rgba(126, 34, 206, 0.6); 
+    margin-bottom: 30px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    
+    /* خصائص التفاعل واللمس */
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease; /* حركة سريعة للاستجابة */
+}
+
+/* تأثير الضغط (Animation) */
+.next-prayer-card:active {
+    transform: scale(0.97); /* تصغير البطاقة قليلاً */
+    box-shadow: 0 5px 15px -5px rgba(126, 34, 206, 0.8); /* تقليل الظل */
+}
+
+/* الدائرة الزخرفية الكبيرة */
+.next-prayer-card::after {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 160px;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* الدائرة الزخرفية الصغيرة */
+.next-prayer-card::before {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* النصوص داخل البطاقة */
+.next-prayer-card p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+    position: relative;
+    z-index: 2;
+}
+
+.next-prayer-card h1 {
+    margin: 10px 0 0 0;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    direction: ltr; /* اتجاه الأرقام من اليسار لليمين */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 2;
+}
+
+.next-prayer-name-highlight {
+    color: #fff;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* === صندوق الأذكار === */
+.athkar-box {
+    margin: 0 0 25px 0;
+    padding: 12px 20px;
+    background-color: rgba(168, 85, 247, 0.05);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    text-align: center;
+    line-height: 1.6;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.athkar-box:active {
+    background-color: rgba(168, 85, 247, 0.15);
+    transform: scale(0.98);
+}
+
+/* === قائمة الصلوات === */
+.prayers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prayer-item {
+    background-color: var(--card-bg);
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    border-right: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.prayer-item span:first-child {
+    font-weight: 500;
+}
+
+.prayer-item span:last-child {
+    font-family: 'Tajawal', sans-serif;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
+
+/* الصلاة النشطة (Active State) */
+.prayer-item.active {
+    background-color: rgba(168, 85, 247, 0.15);
+    border-right: 4px solid var(--primary);
+    color: var(--highlight);
+    font-weight: 700;
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.prayer-item.active span:last-child {
+    opacity: 1;
+    font-weight: 800;
+}
+
+/* === قائمة المدن === */
+#city-selector {
+    display: none;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid #4b5563;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* === المصدر === */
+.source {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 40px;
+    opacity: 0.6;
+}
